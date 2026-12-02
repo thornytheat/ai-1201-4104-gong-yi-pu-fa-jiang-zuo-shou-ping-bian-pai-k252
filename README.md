@@ -12,10 +12,11 @@
 PYTHONPATH=src python3 -m civic_talks demo
 PYTHONPATH=src python3 -m civic_talks seed
 PYTHONPATH=src python3 -m civic_talks request sample_data/request.json
+PYTHONPATH=src python3 -m civic_talks translation sample_data/translation_request.json
 PYTHONPATH=src python3 -m unittest
 ```
 
-`demo` 单次输出正常请求、增量变更、异常结果和回滚结果，使用临时目录。演示查询为 `renter workshop neighborhood:river`。批量更正中报名数超过容量，回执返回候选脱落原因。
+`demo` 单次输出正常请求、增量变更、异常结果和回滚结果，使用临时目录。演示查询为 `renter workshop neighborhood:river`。批量更正中报名数超过容量，回执返回候选脱落原因。`translation` 子命令读取已发布目录，按 `options.translation_booking` 的定向预约与临时报名两路需求出翻译席位单；晚于查询时刻的观测不计余席，热门课保护位只留给定向预约。请求样例见 `sample_data/translation_request.json`。
 
 容器启动后可查看服务状态及当前发布版。
 
@@ -27,7 +28,7 @@ curl -sf http://127.0.0.1:18203/api/talks/frontpage \
   -H 'Content-Type: application/json' --data-binary @sample_data/request.json
 ```
 
-`seed`、`request`、`publish`、`rollback`、`health`、`routes`、`serve` 可通过 `python3 -m civic_talks --help` 查看。`--db` 指定持久化位置，默认 `var/catalog.sqlite`。Compose 数据存放在命名卷中，重建服务容器后仍有效。支持具备 pytest 的环境直接执行 `pytest -q`。
+`seed`、`request`、`translation`、`publish`、`rollback`、`health`、`routes`、`serve` 可通过 `python3 -m civic_talks --help` 查看。`--db` 指定持久化位置，默认 `var/catalog.sqlite`。Compose 数据存放在命名卷中，重建服务容器后仍有效。支持具备 pytest 的环境直接执行 `pytest -q`。
 
 ## 使用说明
 

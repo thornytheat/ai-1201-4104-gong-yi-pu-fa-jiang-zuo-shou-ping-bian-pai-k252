@@ -9,6 +9,7 @@ from .seat_windows.service import screen_course_slots, visible_course_slots
 from .lecture_recency.service import context_for_course_slots 
 from .speaker_rotation.service import order_talk_matches
 from .opening_slate.service import write_opening_slate
+from .translation_bookings import build_translation_slate, serialize_slate
 
 TITLE = '公益普法讲座首屏编排'
 PACKAGE = 'civic_talks'
@@ -44,6 +45,11 @@ class CourseSlotDesk:
             return write_opening_slate(talk_edition, talk_query, pool, talk_eligible_pool, contextual, selected)
 
         return self.talk_registry.decide(attendance_need, talk_request_body, evaluate_talk)
+
+    def translation_slate(self, talk_request_body, actor):
+        attendance_need = AttendanceNeed.from_body(talk_request_body, actor)
+        edition = self.talk_registry.talk_snapshot(attendance_need.talk_edition_id)
+        return serialize_slate(build_translation_slate(edition, attendance_need))
 
 
 def check_talk_publication(talk_rules):

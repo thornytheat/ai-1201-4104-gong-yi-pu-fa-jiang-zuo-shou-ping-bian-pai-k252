@@ -1,0 +1,11 @@
+{
+  "at": 1796100000,
+  "query": "renter workshop neighborhood:river",
+  "options": {
+    "neighborhood": "river",
+    "translation_booking": {
+      "directed_requests": 4,
+      "walkup_requests": 6
+    }
+  }
+}

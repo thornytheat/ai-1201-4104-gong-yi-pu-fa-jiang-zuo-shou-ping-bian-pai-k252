@@ -7,6 +7,7 @@ import sys
 from .contracts import CourseSlotReader, decode, Rejected
 from .portal import TALK_EXPOSURE_ENABLED, CourseSlotDesk, TITLE
 from .server import make_server, routes
+from .translation_bookings import build_translation_slate, serialize_slate
 
 SAMPLE = 'sample_data/field_catalog.json'
 DEFAULT_DIR = 'var/catalog.sqlite'
@@ -39,7 +40,7 @@ def application(parser):
     endpoints = {'health': lambda args: CourseSlotDesk(args.db).health(), 'routes': lambda args: routes()}
     for name, callback in endpoints.items():
         commands.add_parser(name).set_defaults(handle=callback)
-    for name in ('request', 'publish', 'rollback', 'exposure'):
+    for name in ('request', 'publish', 'rollback', 'exposure', 'translation'):
         if name == 'exposure' and not TALK_EXPOSURE_ENABLED:
             continue
         command = commands.add_parser(name)
@@ -59,6 +60,9 @@ def document(args):
     if args.command == 'request':
         local = CourseSlotReader(args.subject, tuple(args.role) or ('public',))
         return app.search(instructions, local)
+    if args.command == 'translation':
+        local = CourseSlotReader(args.subject, tuple(args.role) or ('public',))
+        return app.translation_slate(instructions, local)
     actions = {'publish': app.talk_registry.publish, 'rollback': app.talk_registry.rollback}
     if args.command == 'exposure':
         return app.talk_registry.exposure(instructions)
